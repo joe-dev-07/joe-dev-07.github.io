@@ -1339,7 +1339,7 @@ html[data-theme="light"] .card .team{color:var(--mut)}
 html[data-theme="light"] .card.more svg{color:var(--acc)}
 html[data-theme="light"] .brand b{color:var(--txt)}
 html[data-theme="light"] .contact-card{background:#fff;border-color:var(--line)}
-html[data-theme="light"] .dlg{background:#fff;border-color:var(--line2)}
+
 html[data-theme="light"] .soc a{background:#fff}
 
 /* ---- light mode fixes: brand bar stays readable, avatar keeps its dark disc ---- */
@@ -1386,3 +1386,53 @@ html[data-theme="light"] .stat:hover b{color:#0069a8;text-shadow:0 0 14px rgba(0
 @media (hover:none){
   .stat b{color:var(--acc)}
 }
+
+/* ---------- light mode: overlays (project detail, certificate zoom, intro) ---------- */
+html[data-theme="light"] .dlg{
+  background:rgba(226,233,241,.82);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+html[data-theme="light"] .dlg-inner{
+  background:linear-gradient(180deg,#ffffff,#f6f9fc);
+  border-color:#e0e7ef;
+  box-shadow:0 30px 80px rgba(20,40,60,.2);
+}
+html[data-theme="light"] .dlg-media .stage{background:#eef2f7;border-color:#e2e8ef}
+html[data-theme="light"] .dlg-thumbs button{background:#fff;border-color:#dde4ec}
+html[data-theme="light"] .dlg-thumbs button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+html[data-theme="light"] .dlg-count{color:var(--dim)}
+html[data-theme="light"] .dlg-body h3{color:var(--txt)}
+html[data-theme="light"] .dlg-body .desc{color:var(--soft)}
+html[data-theme="light"] .dlg-body .feats li{color:var(--soft)}
+html[data-theme="light"] .dlg-body .team{border-top-color:#e4e9ef;color:var(--mut)}
+html[data-theme="light"] .dlg-body .tech span{background:#eef2f7;border-color:#e0e6ee;color:#48545f}
+html[data-theme="light"] .dlg-body .tech .ti{background:#f3f6fa;border-color:#e0e6ee;color:#48545f}
+html[data-theme="light"] .dlg .close{background:#fff;border-color:#dde4ec;color:#2b3640}
+html[data-theme="light"] .dlg .close:hover{border-color:var(--acc);color:#0069a8}
+html[data-theme="light"] .dlg-meta{background:#fff;border-color:#e4e9ef}
+html[data-theme="light"] .dlg-meta .mrow{border-bottom-color:#eef2f7}
+html[data-theme="light"] .dlg-meta .mk{color:var(--dim)}
+html[data-theme="light"] .dlg-meta .mv{color:var(--soft)}
+html[data-theme="light"] .dlg-meta .micons b{background:#f3f6fa;border-color:#e0e6ee;color:#48545f}
+html[data-theme="light"] .dlg-body .steps-h{color:var(--dim)}
+html[data-theme="light"] .dlg-body .steps li span{color:var(--soft)}
+html[data-theme="light"] .dlg-body .steps li b{background:#fff;color:var(--acc);box-shadow:0 0 0 4px rgba(0,128,200,.1)}
+html[data-theme="light"] .dlg-body .pill{color:var(--ok);background:rgba(47,143,70,.08);border-color:rgba(47,143,70,.35)}
+html[data-theme="light"] .dlg-body .pill i{background:var(--ok)}
+
+html[data-theme="light"] .czoom{
+  background:rgba(226,233,241,.92);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+html[data-theme="light"] .czoom img{box-shadow:0 30px 70px rgba(20,40,60,.24)}
+html[data-theme="light"] .czoom .close{background:#fff;border-color:#dde4ec;color:#2b3640}
+html[data-theme="light"] .czoom .close:hover{border-color:var(--acc);color:#0069a8}
+
+html[data-theme="light"] .lb{background:rgba(226,233,241,.94)}
+html[data-theme="light"] .lb img{background:#fff;border-color:#e2e8ef;box-shadow:0 30px 70px rgba(20,40,60,.22)}
+html[data-theme="light"] .lb .lb-cap{color:var(--soft)}
+html[data-theme="light"] .lb button{background:#fff;border-color:#dde4ec;color:#2b3640}
+html[data-theme="light"] .lb button:hover{border-color:var(--acc);color:#0069a8}
+
+html[data-theme="light"] #intro{background:#f5f7fa}
+html[data-theme="light"] #intro img.bootlogo{filter:brightness(0) saturate(100%) drop-shadow(0 0 24px rgba(0,128,200,.28))}
