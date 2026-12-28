@@ -558,6 +558,8 @@ footer .dim{color:#4a4a4a}
   .rule{height:34px;gap:2px}
   .meta{font-size:13.5px;gap:12px}
   .rail{height:26px}
+  /* a blur over a fixed bar is the main thing that makes phones scroll heavily */
+  .pages{-webkit-backdrop-filter:none;backdrop-filter:none}
   .railctl button{padding:4px 8px;font-size:9.5px}
   .sortbox{margin-bottom:12px}
   .stats{margin-top:14px}
@@ -1028,12 +1030,11 @@ body.booting #site{opacity:0;transform:translateY(10px)}
 }
 
 /* ---------- each section is its own page ---------- */
-html{scroll-snap-type:y proximity;scroll-padding-top:64px}
-@media (prefers-reduced-motion: reduce){html{scroll-snap-type:none}}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 #site > section{
   min-height:100svh;
   display:flex;flex-direction:column;justify-content:center;
-  scroll-snap-align:start;
   padding-block:clamp(28px,4.4vh,58px) calc(104px + env(safe-area-inset-bottom));
 }
 #site > section#home{--sec:#00baff}
