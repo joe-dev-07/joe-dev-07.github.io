@@ -1053,9 +1053,10 @@ body.booting #site{opacity:0;transform:translateY(10px)}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 #site > section{
-  min-height:100svh;
+  min-height:0;
   display:flex;flex-direction:column;justify-content:center;
-  padding-block:clamp(28px,4.4vh,58px) calc(104px + env(safe-area-inset-bottom));
+  margin-top:34px;
+  padding-block:clamp(30px,4.6vh,54px);
 }
 #site > section#home{--sec:#00baff}
 
@@ -1098,7 +1099,8 @@ body::before{
   background:radial-gradient(80% 62% at 50% 0%,color-mix(in oklab,var(--barAccent,#00baff) 10%,transparent),transparent 72%);
 }
 
-#site > section#home{padding-top:clamp(10px,2vh,26px)}
+#site > section#home{min-height:100svh;padding-top:clamp(10px,2vh,26px)}
+#site > section#contact{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* ================= round 5: hover cards, skills groups, education, light mode ================= */
 
