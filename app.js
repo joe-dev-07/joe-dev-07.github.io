@@ -577,7 +577,7 @@
       bakery:   { when: 't2.when', built: ['HTML', 'CSS', 'JavaScript'], part: 'part.bakery', team: '', steps: ['bakery', 5] },
       floosy:   { when: 't3.when', built: ['Flutter', 'Dart', 'Firebase'], part: 'part.floosy', team: '', steps: ['floosy', 6] },
       coursera: { when: 't4.when', built: ['Java', 'PostgreSQL', 'Hibernate', 'Flyway'], part: 'part.coursera', team: '', steps: ['coursera', 5] },
-      stat:     { when: 't5.when', built: ['Python', 'pandas', 'seaborn', 'scikit-learn'], part: 'part.stat', team: '', steps: ['stat', 5] }
+      stat:     { when: 't5.when', built: ['Python', 'pandas', 'seaborn', 'scikit-learn'], part: '', team: '', steps: ['stat', 5] }
     };
 
     function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }

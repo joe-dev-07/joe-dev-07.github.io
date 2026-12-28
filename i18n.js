@@ -200,7 +200,6 @@ const I18N = {
       'part.bakery': 'Built pages with the team: collected the content, wrote the markup and checked it in the browser.',
       'part.floosy': 'Worked on the app with the team: gathered requirements, wrote and tested Flutter code.',
       'part.coursera': 'Helped model the database and test the queries with the team.',
-      'part.stat': 'Worked on the analysis with the team: prepared the data, ran the tests and reviewed the charts.',
     }
   },
 
@@ -404,7 +403,6 @@ const I18N = {
       'part.bakery': 'بنيت صفحات مع الفريق: جمعت المحتوى، وكتبت الـ HTML واختبرته في المتصفح.',
       'part.floosy': 'شتغلت على التطبيق مع الفريق: جمعت المتطلبات، وكتبت كود Flutter واختبرته.',
       'part.coursera': 'ساعدت في نمذجة قاعدة البيانات واختبار الاستعلامات مع الفريق.',
-      'part.stat': 'شتغلت على التحليل مع الفريق: جهزت البيانات، وشغلت الاختبارات، وراجعت الرسومات.',
     }
   }
 };
