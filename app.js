@@ -966,4 +966,72 @@
     });
   });
 
+  /* ---------------- timeline: travelling marker ---------------- */
+  (function tlm() {
+    var wrap = $('.tl-wrap'), mark = $('.tl-marker');
+    if (!wrap || !mark) return;
+    var rows = $$('.flow li');
+    if (!rows.length) return;
+    var centres = [], y = 0, hovered = -1, raf = 0, lastTarget = -1, ready = false;
+
+    function measure() {
+      centres = rows.map(function (li) {
+        var t = 0, n = li;
+        while (n && n !== wrap) { t += n.offsetTop; n = n.offsetParent; }
+        /* row dot centre (3px offset + 6px half-dot) minus the marker's own 6px half-height */
+        return t + 3;
+      });
+    }
+
+    function place(v) { mark.style.setProperty('--tly', v + 'px'); }
+
+    function scrollIndex() {
+      var focus = window.innerHeight * 0.45, best = 0;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].getBoundingClientRect().top <= focus) best = i;
+      }
+      return best;
+    }
+
+    function loop() {
+      var r = wrap.getBoundingClientRect();
+      var on = r.bottom > 60 && r.top < window.innerHeight - 60;
+      mark.classList.toggle('on', on);
+      if (!on) { raf = 0; lastTarget = -1; return; }
+      measure();
+      if (!ready) { y = centres[0]; ready = true; }
+      var t = hovered >= 0 ? hovered : scrollIndex();
+      var want = centres[t] == null ? centres[centres.length - 1] : centres[t];
+      mark.classList.toggle('at-now', t === rows.length - 1);
+      var d = want - y;
+      if (reduce || Math.abs(d) < 0.5) { y = want; } else { y += d * 0.18; }
+      place(y);
+      if (Math.abs(want - y) < 0.5 && t === lastTarget) {
+        raf = 0; lastTarget = t;
+        setTimeout(function () { if (!raf) start(); }, 500); /* catch late layout shifts */
+        return;
+      }
+      lastTarget = t;
+      raf = requestAnimationFrame(loop);
+    }
+
+    function start() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    measure();
+    y = centres[0];
+    place(y);
+
+    window.addEventListener('scroll', function () { hovered = -1; start(); }, { passive: true });
+    window.addEventListener('resize', function () { start(); });
+    rows.forEach(function (li, i) {
+      li.addEventListener('mouseenter', function () { hovered = i; start(); });
+      li.addEventListener('focusin', function () { hovered = i; start(); });
+    });
+    wrap.addEventListener('mouseleave', function () { hovered = -1; start(); });
+    wrap.addEventListener('focusout', function () { hovered = -1; start(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { start(); });
+    window.addEventListener('load', start);
+    start();
+  })();
+
 })();

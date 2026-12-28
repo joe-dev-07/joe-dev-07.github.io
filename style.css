@@ -662,6 +662,19 @@ footer .dim{color:#4a4a4a}
   content:'';position:absolute;inset-block:6px;inset-inline-start:calc(var(--tlx) - 1px);width:2px;border-radius:2px;
   background:linear-gradient(180deg,rgba(0,186,255,.6),rgba(0,186,255,.1));
 }
+/* one travelling marker: rides the rail centre, settles on the active row */
+.tl-marker{
+  position:absolute;top:0;inset-inline-start:calc(var(--tlx) - 6px);
+  width:8px;height:8px;box-sizing:content-box;border-radius:50%;
+  background:var(--acc);border:2px solid var(--acc);
+  box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 20%,transparent);
+  transform:translateY(var(--tly,0px));
+  opacity:0;pointer-events:none;z-index:2;will-change:transform;
+  transition:opacity .25s ease;
+}
+.tl-marker.on{opacity:1}
+.tl-marker.at-now{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 3px rgba(155,225,93,.16)}
+@media (prefers-reduced-motion: reduce){ .tl-marker{transition:none} }
 .flow{margin-top:0;border:0}
 .flow li{display:block;position:relative;padding:0 0 22px;border:0}
 .flow li:last-child{padding-bottom:0}
@@ -673,11 +686,7 @@ footer .dim{color:#4a4a4a}
   background:#050505;border:2px solid color-mix(in oklab,var(--acc) 62%,transparent);
   transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
 }
-.flow li:hover::before,.flow li:focus-within::before{
-  background:var(--acc);border-color:var(--acc);
-  box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 20%,transparent);
-  transform:scale(1.12);
-}
+.flow li:hover::before,.flow li:focus-within::before{border-color:color-mix(in oklab,var(--acc) 88%,transparent)}
 .flow li.now::before{border-color:var(--ok);box-shadow:0 0 0 4px rgba(155,225,93,.12)}
 .flow .when{
   display:block;padding:0 0 3px;line-height:16px;
@@ -1356,7 +1365,7 @@ html[data-theme="light"] .ccard{background:#fff;border-color:#e3e8ee;box-shadow:
 html[data-theme="light"] .carnav button{background:#fff;border-color:#dde4ec;color:var(--soft)}
 
 html[data-theme="light"] .flow li::before{background:#fff}
-html[data-theme="light"] .flow li:hover::before{background:var(--acc)}
+
 
 /* ---- light mode: education + training cards ---- */
 html[data-theme="light"] .edu{background:#fff;border-color:var(--line)}
