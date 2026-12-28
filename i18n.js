@@ -435,6 +435,8 @@ Object.assign(I18N.en.strings, {
   'train.robotech': 'RoboTech ASU',
   'train.robotech.d': 'Mobile development, Flutter',
   'train.robotech.when': 'Jul 2026 – Aug 2026',
+  'train.iclub': 'I Club',
+  'train.iclub.d': 'Web development',
   'theme.light': 'Light mode',
   'theme.dark': 'Dark mode',
 });
@@ -465,6 +467,8 @@ Object.assign(I18N.ar.strings, {
   'train.robotech': 'روبو تِك جامعة عين شمس',
   'train.robotech.d': 'تطوير موبايل، Flutter',
   'train.robotech.when': 'يوليو 2026 – أغسطس 2026',
+  'train.iclub': 'I Club',
+  'train.iclub.d': 'تطوير الويب',
   'theme.light': 'الوضع الفاتح',
   'theme.dark': 'الوضع الغامق',
 });
