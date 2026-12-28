@@ -554,7 +554,7 @@ footer .dim{color:#4a4a4a}
 #intro .mark{background:none;border:0;box-shadow:none;width:auto;height:auto;border-radius:0}
 #intro img.bootlogo{
   width:min(72vmin,360px);height:auto;display:block;
-  filter:drop-shadow(0 0 40px rgba(0,186,255,.30));
+  filter:drop-shadow(0 0 44px rgba(0,186,255,.42));
   animation:logoIn .62s cubic-bezier(.2,.8,.2,1) both;
 }
 @keyframes logoIn{
