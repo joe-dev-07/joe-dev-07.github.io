@@ -1350,6 +1350,16 @@ html[data-theme="light"] .card .team{color:var(--mut)}
 html[data-theme="light"] .card.more svg{color:var(--acc)}
 html[data-theme="light"] .brand b{color:var(--txt)}
 html[data-theme="light"] .contact-card{background:#fff;border-color:var(--line)}
+html[data-theme="light"] .mail{color:var(--txt)}
+html[data-theme="light"] .chint{color:var(--mut)}
+/* ---- light mode: text that was still using a dark-theme colour ---- */
+html[data-theme="light"] .meta .age b{color:var(--txt);text-shadow:none}
+html[data-theme="light"] .meta .open{color:var(--ok)}
+html[data-theme="light"] .meta .open i{background:var(--ok);box-shadow:0 0 0 3px rgba(47,143,70,.16)}
+html[data-theme="light"] .about .txt p{color:#3d4a55}
+html[data-theme="light"] .flow p{color:#4a5661}
+html[data-theme="light"] .pill{color:var(--ok);border-color:rgba(47,143,70,.35)}
+html[data-theme="light"] .pill i{background:var(--ok)}
 
 html[data-theme="light"] .soc a{background:#fff}
 
