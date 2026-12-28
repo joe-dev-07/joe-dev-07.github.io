@@ -41,9 +41,13 @@
     <div class="hi">
       <div class="row">
         <h1><span data-i18n="hi.greet">Hey, I'm</span> <em id="name">Youssef Allam</em><b class="caret" id="namecaret"></b> <svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V6a1.5 1.5 0 0 1 3 0v5M12 11V4.5a1.5 1.5 0 0 1 3 0V11M15 11V6.5a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 7-6 7s-6-2.6-6-7V10a1.5 1.5 0 0 1 3 0v2.5"/></svg></h1>
-        <div class="tools" role="group" aria-label="Language">
+        <div class="tools" role="group" aria-label="Language and theme">
           <button type="button" class="lang" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang" data-lang="ar" aria-pressed="false">عربي</button>
+          <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg>
+          </button>
         </div>
       </div>
 
@@ -72,12 +76,12 @@
       <p class="cvnote" id="cvnote" role="status" data-i18n="cv.note">The CV will be added here soon.</p>
 
       <ul class="soc">
-        <li><a href="mailto:joeallam2007yy@gmail.com" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg></a></li>
-        <li><a href="https://www.linkedin.com/in/youssef-allam-503354410/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10.5V17M7.5 7.6v.1M11.5 17v-3.6a2.1 2.1 0 0 1 4.2 0V17"/></svg></a></li>
-        <li><a href="https://github.com/joe-dev-07" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.5c-3.5 1-4-1.8-5.5-2.2M15 21v-3.4a3 3 0 0 0-.8-2.4c2.7-.3 5.3-1.4 5.3-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.3s-1.3-.4-4.2 1.6a11 11 0 0 0-5.6 0C5.4 2.3 4.1 2.7 4.1 2.7a4.3 4.3 0 0 0-.1 3.3A4.7 4.7 0 0 0 2.7 9.2c0 4.5 2.6 5.6 5.3 6a3 3 0 0 0-.8 2.3V21"/></svg></a></li>
+        <li><a href="mailto:joeallam2007yy@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg><span class="slab" aria-hidden="true">Email</span></a></li>
+        <li><a href="https://www.linkedin.com/in/youssef-allam-503354410/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10.5V17M7.5 7.6v.1M11.5 17v-3.6a2.1 2.1 0 0 1 4.2 0V17"/></svg><span class="slab" aria-hidden="true">LinkedIn</span></a></li>
+        <li><a href="https://github.com/joe-dev-07" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19.5c-3.5 1-4-1.8-5.5-2.2M15 21v-3.4a3 3 0 0 0-.8-2.4c2.7-.3 5.3-1.4 5.3-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.3s-1.3-.4-4.2 1.6a11 11 0 0 0-5.6 0C5.4 2.3 4.1 2.7 4.1 2.7a4.3 4.3 0 0 0-.1 3.3A4.7 4.7 0 0 0 2.7 9.2c0 4.5 2.6 5.6 5.3 6a3 3 0 0 0-.8 2.3V21"/></svg><span class="slab" aria-hidden="true">GitHub</span></a></li>
       </ul>
     </div>
   </header>
@@ -133,10 +137,10 @@
         <div class="body">
           <div class="head">
             <h3>Floosy</h3>
-            <span class="state">Flutter</span>
+            <span class="pill"><i></i><span data-i18n="p.complete">Complete</span></span>
           </div>
           <div class="tech">
-            <span>Flutter</span><span>Dart</span><span>Firebase</span>
+            <span class="ti" data-t="flutter"><i aria-hidden="true"></i>Flutter</span><span class="ti" data-t="dart"><i aria-hidden="true"></i>Dart</span><span class="ti" data-t="firebase"><i aria-hidden="true"></i>Firebase</span>
           </div>
           <p class="desc" data-i18n="p.floosy.desc">A personal finance app: income and spending, a monthly budget, and reports, with the data kept in Firebase.</p>
           <ul class="feats">
@@ -146,6 +150,7 @@
             <li data-i18n="p.floosy.f4">Arabic and English, with biometric sign-in</li>
           </ul>
           <p class="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M17.5 19a5.5 5.5 0 0 0-2-4.3"/></svg><span data-i18n="p.team">Team project</span></p>
+          <div class="cardbtns"><button type="button" class="cbtn primary" data-open="floosy"><span data-i18n="p.view">View project</span></button><a class="cbtn" href="https://github.com/joe-dev-07/Updated-Floosy" target="_blank" rel="noopener"><span data-i18n="p.code">Code</span></a></div>
         </div>
       </article>
 
@@ -158,10 +163,10 @@
         <div class="body">
           <div class="head">
             <h3 data-i18n="p.college.name">College Management System</h3>
-            <span class="state">C++</span>
+            <span class="pill"><i></i><span data-i18n="p.complete">Complete</span></span>
           </div>
           <div class="tech">
-            <span>C++</span><span>Qt</span>
+            <span class="ti" data-t="cpp"><i aria-hidden="true"></i>C++</span><span class="ti" data-t="qt"><i aria-hidden="true"></i>Qt</span>
           </div>
           <p class="desc" data-i18n="p.college.desc">A desktop app for running a college: students, courses, grades, schedules and appointments with staff.</p>
           <ul class="feats">
@@ -171,6 +176,7 @@
             <li data-i18n="p.college.f4">Honor list and notifications</li>
           </ul>
           <p class="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M17.5 19a5.5 5.5 0 0 0-2-4.3"/></svg><span data-i18n="p.team">Team project</span></p>
+          <div class="cardbtns"><button type="button" class="cbtn primary" data-open="college"><span data-i18n="p.view">View project</span></button></div>
         </div>
       </article>
 
@@ -183,10 +189,10 @@
         <div class="body">
           <div class="head">
             <h3>Coursera DB</h3>
-            <span class="state">Java</span>
+            <span class="pill"><i></i><span data-i18n="p.complete">Complete</span></span>
           </div>
           <div class="tech">
-            <span>Java</span><span>PostgreSQL</span><span>Hibernate</span><span>Flyway</span>
+            <span class="ti" data-t="java"><i aria-hidden="true"></i>Java</span><span class="ti" data-t="postgres"><i aria-hidden="true"></i>PostgreSQL</span><span class="ti" data-t="hibernate"><i aria-hidden="true"></i>Hibernate</span><span class="ti" data-t="flyway"><i aria-hidden="true"></i>Flyway</span>
           </div>
           <p class="desc" data-i18n="p.coursera.desc">A Coursera-style learning platform modelled as a relational database, from the ER diagram to the JPA entities.</p>
           <ul class="feats">
@@ -196,6 +202,7 @@
             <li data-i18n="p.coursera.f4">Updates and deletes through JPA, with a screenshot of every table</li>
           </ul>
           <p class="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M17.5 19a5.5 5.5 0 0 0-2-4.3"/></svg><span data-i18n="p.team">Team project</span></p>
+          <div class="cardbtns"><button type="button" class="cbtn primary" data-open="coursera"><span data-i18n="p.view">View project</span></button><a class="cbtn" href="https://github.com/CybrAdm/Coursera-DB" target="_blank" rel="noopener"><span data-i18n="p.code">Code</span></a></div>
         </div>
       </article>
 
@@ -208,10 +215,10 @@
         <div class="body">
           <div class="head">
             <h3>Bakery House</h3>
-            <span class="state" data-i18n="p.web">Web</span>
+            <span class="pill"><i></i><span data-i18n="p.complete">Complete</span></span>
           </div>
           <div class="tech">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            <span class="ti" data-t="html"><i aria-hidden="true"></i>HTML</span><span class="ti" data-t="css"><i aria-hidden="true"></i>CSS</span><span class="ti" data-t="js"><i aria-hidden="true"></i>JavaScript</span>
           </div>
           <p class="desc" data-i18n="p.bakery.desc">A four-page bakery website in a warm cream and brown theme: home, about, products and store.</p>
           <ul class="feats">
@@ -220,22 +227,23 @@
             <li data-i18n="p.bakery.f3">A location card with an Open in Maps link</li>
             <li data-i18n="p.bakery.f4">A contact form with name, email and message</li>
           </ul>
+          <div class="cardbtns"><button type="button" class="cbtn primary" data-open="bakery"><span data-i18n="p.view">View project</span></button></div>
         </div>
       </article>
 
       <article class="card" data-tags="python" data-project="stat">
         <div class="band contain cycle" data-cycle="2000">
-          <img class="on cover" data-cover="1" src="img/stat-cover.png" alt="Chart drawn for the statistical analysis project" width="1028" height="720">
+          <img class="on cover" data-cover="1" src="img/stat-cover.png" alt="Charts drawn for the life expectancy analysis project" width="1028" height="720">
           <img src="img/stat_corr.png" alt="Correlation heatmap of the life expectancy dataset, generated by the analysis script" width="1028" height="720" loading="lazy">
           <img src="img/stat_ml.png" alt="" width="840" height="720" loading="lazy">
         </div>
         <div class="body">
           <div class="head">
-            <h3 data-i18n="p.stat.name">Statistical Analysis</h3>
-            <span class="state">Python</span>
+            <h3 data-i18n="p.stat.name">Life Expectancy Analysis</h3>
+            <span class="pill"><i></i><span data-i18n="p.complete">Complete</span></span>
           </div>
           <div class="tech">
-            <span>Python</span><span>pandas</span><span>seaborn</span><span>SciPy</span><span>scikit-learn</span>
+            <span class="ti" data-t="python"><i aria-hidden="true"></i>Python</span><span class="ti" data-t="pandas"><i aria-hidden="true"></i>pandas</span><span class="ti" data-t="seaborn"><i aria-hidden="true"></i>seaborn</span><span class="ti" data-t="scipy"><i aria-hidden="true"></i>SciPy</span><span class="ti" data-t="sklearn"><i aria-hidden="true"></i>scikit-learn</span>
           </div>
           <p class="desc" data-i18n="p.stat.desc">A statistical study of the WHO life expectancy dataset, from descriptive statistics to a regression model.</p>
           <ul class="feats">
@@ -244,6 +252,7 @@
             <li data-i18n="p.stat.f3">A 95% confidence interval and hypothesis tests</li>
             <li data-i18n="p.stat.f4">A multiple linear regression model, checked on held-out data</li>
           </ul>
+          <div class="cardbtns"><button type="button" class="cbtn primary" data-open="stat"><span data-i18n="p.view">View project</span></button></div>
         </div>
       </article>
 
@@ -255,6 +264,12 @@
       </a>
 
 </div>
+
+    <div class="pager">
+      <button type="button" class="parw" id="pagerPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+      <a class="pall" href="https://github.com/joe-dev-07" target="_blank" rel="noopener"><span data-i18n="projects.all">view all projects</span> <i aria-hidden="true">↗</i></a>
+      <button type="button" class="parw" id="pagerNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    </div>
 
   </section>
 
@@ -297,7 +312,7 @@
       <li>
         <span class="when" data-i18n="t5.when">2026</span>
         <div class="what">
-          <h3 data-i18n="t5.h">Statistical Analysis Project</h3>
+          <h3 data-i18n="t5.h">Life Expectancy Analysis Project</h3>
           <p data-i18n="t5.p">A statistical study of the WHO life expectancy dataset in Python.</p>
         </div>
       </li>
@@ -317,37 +332,103 @@
       <svg class="squig" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c16-6 30 3 46-2s30-6 46 1 30 6 46-1 30-6 46 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </h2>
     <p class="sub" data-i18n="skills.sub">The languages I actually write, and what I have built with each.</p>
-    <div class="langs">
-      <article class="langcard">
-        <header><span class="logo py">Py</span><h3>Python</h3></header>
-        <p data-i18n="lang.py.d">Scripts and data analysis: pandas, seaborn, SciPy and scikit-learn.</p>
-        <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Statistical Analysis</span></button></div>
-      </article>
-      <article class="langcard">
-        <header><span class="logo cpp">C++</span><h3>C++</h3></header>
-        <p data-i18n="lang.cpp.d">Desktop programs with Qt, and the data structures behind them.</p>
-        <div class="pchips"><button type="button" class="pchip" data-project="college"><img src="img/college-grades.png" alt="" loading="lazy"><span>College Management</span></button></div>
-      </article>
-      <article class="langcard">
-        <header><span class="logo dart">Dart</span><h3>Dart</h3></header>
-        <p data-i18n="lang.dart.d">Flutter apps for Android: screens, state and Firebase.</p>
-        <div class="pchips"><button type="button" class="pchip" data-project="floosy"><img src="img/floosy-home.png" alt="" loading="lazy"><span>Floosy</span></button></div>
-      </article>
-      <article class="langcard">
-        <header><span class="logo java">Java</span><h3>Java</h3></header>
-        <p data-i18n="lang.java.d">Object-oriented backend work with Hibernate and JPA.</p>
-        <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/coursera-erd.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
-      </article>
-      <article class="langcard">
-        <header><span class="logo js">JS</span><h3>JavaScript</h3></header>
-        <p data-i18n="lang.js.d">Interactive pages and the small scripts behind them.</p>
-        <div class="pchips"><button type="button" class="pchip" data-project="bakery"><img src="img/bakery-home.png" alt="" loading="lazy"><span>Bakery House</span></button></div>
-      </article>
-      <article class="langcard">
-        <header><span class="logo sql">SQL</span><h3>SQL</h3></header>
-        <p data-i18n="lang.sql.d">Relational schemas, views, procedures and indexes.</p>
-        <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/db_tables.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
-      </article>
+    <div class="skgroup">
+      <h3 class="skh"><span class="hash">#</span> <span data-i18n="skg.langs">Programming Languages</span></h3>
+      <ul class="sklist">
+        <li class="skrow">
+          <span class="skic py" aria-hidden="true">Py</span>
+          <div class="sktxt"><b>Python</b><p data-i18n="lang.py.d">Scripts and data analysis: pandas, seaborn, SciPy and scikit-learn.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Life Expectancy Analysis</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic cpp" aria-hidden="true">C++</span>
+          <div class="sktxt"><b>C++</b><p data-i18n="lang.cpp.d">Desktop programs with Qt, and the data structures behind them.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="college"><img src="img/college-grades.png" alt="" loading="lazy"><span>College Management</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic dart" aria-hidden="true">Da</span>
+          <div class="sktxt"><b>Dart</b><p data-i18n="lang.dart.d">Flutter apps for Android: screens, state and Firebase.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="floosy"><img src="img/floosy-home.png" alt="" loading="lazy"><span>Floosy</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic java" aria-hidden="true">Ja</span>
+          <div class="sktxt"><b>Java</b><p data-i18n="lang.java.d">Object-oriented backend work with Hibernate and JPA.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/coursera-erd.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic js" aria-hidden="true">JS</span>
+          <div class="sktxt"><b>JavaScript</b><p data-i18n="lang.js.d">Interactive pages and the small scripts behind them.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="bakery"><img src="img/bakery-home.png" alt="" loading="lazy"><span>Bakery House</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic sql" aria-hidden="true">SQ</span>
+          <div class="sktxt"><b>SQL</b><p data-i18n="lang.sql.d">Relational schemas, views, procedures and indexes.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/db_tables.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="skgroup">
+      <h3 class="skh"><span class="hash">#</span> <span data-i18n="skg.frameworks">Frameworks</span></h3>
+      <ul class="sklist">
+        <li class="skrow">
+          <span class="skic flutter" aria-hidden="true">Fl</span>
+          <div class="sktxt"><b>Flutter</b><p data-i18n="lang.flutter.d">One codebase for Android and iOS, from screens to state.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="floosy"><img src="img/floosy-home.png" alt="" loading="lazy"><span>Floosy</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic qt" aria-hidden="true">Qt</span>
+          <div class="sktxt"><b>Qt Framework</b><p data-i18n="lang.qt.d">Desktop windows, forms and tables in C++.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="college"><img src="img/college-grades.png" alt="" loading="lazy"><span>College Management</span></button></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="skgroup">
+      <h3 class="skh"><span class="hash">#</span> <span data-i18n="skg.db">Databases</span></h3>
+      <ul class="sklist">
+        <li class="skrow">
+          <span class="skic postgres" aria-hidden="true">Pg</span>
+          <div class="sktxt"><b>PostgreSQL</b><p data-i18n="lang.pg.d">A relational database, with migrations, functions and views.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/coursera-erd.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic hibernate" aria-hidden="true">Hb</span>
+          <div class="sktxt"><b>Hibernate</b><p data-i18n="lang.hibernate.d">Maps Java classes to database tables.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/coursera-erd.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic firebase" aria-hidden="true">Fb</span>
+          <div class="sktxt"><b>Firebase</b><p data-i18n="lang.firebase.d">Cloud data and sync for the mobile apps.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="floosy"><img src="img/floosy-home.png" alt="" loading="lazy"><span>Floosy</span></button></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="skgroup">
+      <h3 class="skh"><span class="hash">#</span> <span data-i18n="skg.data">Data Analysis</span></h3>
+      <ul class="sklist">
+        <li class="skrow">
+          <span class="skic pandas" aria-hidden="true">pd</span>
+          <div class="sktxt"><b>pandas</b><p data-i18n="lang.pandas.d">Cleans, joins and summarises tables of data.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Life Expectancy Analysis</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic seaborn" aria-hidden="true">sb</span>
+          <div class="sktxt"><b>seaborn</b><p data-i18n="lang.seaborn.d">Charts and distribution plots for the data.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Life Expectancy Analysis</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic scipy" aria-hidden="true">Sc</span>
+          <div class="sktxt"><b>SciPy</b><p data-i18n="lang.scipy.d">Statistical tests and confidence intervals.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Life Expectancy Analysis</span></button></div>
+        </li>
+        <li class="skrow">
+          <span class="skic sklearn" aria-hidden="true">sk</span>
+          <div class="sktxt"><b>scikit-learn</b><p data-i18n="lang.sklearn.d">Trains and tests machine learning models.</p></div>
+          <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Life Expectancy Analysis</span></button></div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -408,12 +489,35 @@
     <p class="cvnote" id="cvnote2" role="status" data-i18n="cv.note">The CV will be added here soon.</p>
     <article class="edu">
       <header><span class="eicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 12v4.6c0 1.4 2.2 2.4 5 2.4s5-1 5-2.4V12"/></svg></span><h3 data-i18n="edu.title">Education</h3></header>
-      <div class="edurow">
-        <div><b data-i18n="edu.school">Ain Shams University</b><span data-i18n="edu.field">Software Engineering</span></div>
+      <ul class="edulist">
+        <li class="edurow">
+          <span class="unilog asu" aria-hidden="true">ASU</span>
+          <div><b data-i18n="edu.school">Ain Shams University</b><span data-i18n="edu.bs">BSc in Software Engineering</span></div>
+          <em data-i18n="edu.uan">Aug 2025 – Jul 2029</em>
+        </li>
+        <li class="edurow">
+          <span class="unilog uel" aria-hidden="true">UEL</span>
+          <div><b data-i18n="edu.uel.school">University of East London</b><span data-i18n="edu.uel.prog">Dual-degree programme</span></div>
+          <em data-i18n="edu.uan">Aug 2025 – Jul 2029</em>
+        </li>
+      </ul>
+      <div class="grad">
+        <span>2025</span>
+        <span class="gpct"><b id="gpct">--%</b> <span data-i18n="edu.grad">of the way to graduation</span></span>
+        <span>2029</span>
+        <div class="gbar"><i id="gbar"></i></div>
       </div>
-      <div class="edurow">
-        <div><b data-i18n="edu.uel.school">University of East London</b><span data-i18n="edu.uel.prog">Dual-degree programme</span></div>
-      </div>
+    </article>
+
+    <article class="edu train">
+      <header><span class="eicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></span><h3 data-i18n="edu.training">Training</h3></header>
+      <ul class="edulist">
+        <li class="edurow">
+          <span class="unilog rt" aria-hidden="true">RT</span>
+          <div><b data-i18n="train.robotech">RoboTech ASU</b><span data-i18n="train.robotech.d">Mobile development, Flutter</span></div>
+          <em data-i18n="train.robotech.when">Jul 2026 – Aug 2026</em>
+        </li>
+      </ul>
     </article>
   </section>
 
