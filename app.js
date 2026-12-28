@@ -138,7 +138,7 @@
 
   /* ---------------- the sorting rail under the name ---------------- */
   (function sorter() {
-    var box = $('#railbars'), label = $('#railalgo');
+    var box = $('#railbars'), ctl = $('#railctl');
     if (!box) return;
     var calm = false;
     try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -186,12 +186,15 @@
       }
     }
     function next() {
-      alg = (alg + 1) % ALGOS.length;
-      timer = setTimeout(run, 1600);
+      if (calm) return;
+      timer = setTimeout(run, 2400);
     }
     function run() {
       clearInterval(timer); clearTimeout(timer);
-      if (label) label.textContent = ALGOS[alg][0];
+      if (ctl) {
+        var bs = ctl.children;
+        for (var q = 0; q < bs.length; q++) bs[q].setAttribute('aria-pressed', String(q === alg));
+      }
       shuffle();
       var a = vals.slice(), log = [];
       ALGOS[alg][1](a, function (i, j) {
@@ -203,7 +206,7 @@
         paint(null); next(); return;
       }
       paint(null);
-      var t0 = performance.now(), pace = 3.4;
+      var t0 = performance.now(), pace = 24;
       timer = setInterval(function () {
         var want = Math.min(log.length, Math.floor((performance.now() - t0) / pace)), last = null;
         while (done < want) {
@@ -213,7 +216,15 @@
         }
         paint(done < log.length ? last : null);
         if (done >= log.length) { clearInterval(timer); next(); }
-      }, 40);
+      }, 30);
+    }
+    if (ctl) {
+      ctl.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button[data-algo]') : null;
+        if (!b) return;
+        alg = parseInt(b.getAttribute('data-algo'), 10) || 0;
+        run();
+      });
     }
     run();
   })();

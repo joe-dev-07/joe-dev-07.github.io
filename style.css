@@ -139,8 +139,9 @@ h1 em{font-style:normal;color:var(--acc)}
 .lang:hover{border-color:#3d3d3d;color:#fff}
 .lang[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#000;font-weight:600}
 
+.sortbox{margin:18px 0 11px;max-width:560px}
 .rail{
-  position:relative;height:34px;margin:16px 0 14px;
+  position:relative;height:34px;
   border-bottom:1px solid color-mix(in oklab,var(--acc) 42%,transparent);
 }
 .railbars{
@@ -151,10 +152,16 @@ h1 em{font-style:normal;color:var(--acc)}
   background:var(--acc);opacity:.55;
   transition:height .05s linear,background .05s linear,opacity .05s linear;
 }
-.railalgo{
-  position:absolute;inset-inline-end:0;bottom:-15px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--dim);
+.railctl{display:flex;gap:6px;margin-top:9px}
+.railctl button{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line2);background:#0e0e0e;color:var(--dim);
+  transition:.16s;cursor:pointer;
+}
+.railctl button:hover{border-color:#3d3d3d;color:var(--txt)}
+.railctl button[aria-pressed="true"]{
+  background:var(--acc);border-color:var(--acc);color:#000;font-weight:600;
 }
 
 .typed{font-size:16.5px;color:var(--mut)}
@@ -818,9 +825,9 @@ footer .dim{color:#4a4a4a}
 
 /* ---------- programming languages ---------- */
 .langs{display:grid;gap:12px;margin-top:20px}
-.lang{border:1px solid #1e1e1e;background:#111;border-radius:11px;padding:15px 16px}
-.lang header{display:flex;align-items:center;gap:11px;margin-bottom:7px}
-.lang h3{margin:0;font-size:16px;color:#fff}
+.langcard{border:1px solid #1e1e1e;background:#111;border-radius:11px;padding:15px 16px}
+.langcard header{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.langcard h3{margin:0;font-size:16px;color:#fff}
 .logo{
   width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
   font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;
@@ -832,7 +839,7 @@ footer .dim{color:#4a4a4a}
 .logo.java{background:linear-gradient(160deg,#e08a2b,#b96a15)}
 .logo.js{background:linear-gradient(160deg,#d8c02c,#a89418);color:#1a1a1a}
 .logo.sql{background:linear-gradient(160deg,#3a6d99,#2a5175)}
-.lang p{margin:0 0 10px;font-size:13px;color:#b4b4b4;line-height:1.55}
+.langcard p{margin:0 0 10px;font-size:13px;color:#b4b4b4;line-height:1.55}
 .pchips{display:flex;flex-wrap:wrap;gap:7px}
 .pchip{
   display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;

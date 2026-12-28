@@ -40,14 +40,19 @@
         </div>
       </div>
 
-      <div class="rail" id="rail">
-        <div class="railbars" id="railbars" aria-hidden="true"></div>
-        <span class="railalgo" id="railalgo" aria-hidden="true">bubble sort</span>
-      </div>
-
       <p class="typed"><span data-i18n="hi.build">I build</span> <b id="typed"></b><b class="caret2" id="typecaret"></b></p>
 
       <p class="bio" data-i18n="hi.bio">A software engineering student in Cairo. I build mobile apps, desktop programs, web apps and databases, and I like the part where the pieces fit together.</p>
+
+      <div class="sortbox">
+        <div class="rail" id="rail">
+          <div class="railbars" id="railbars" aria-hidden="true"></div>
+        </div>
+        <div class="railctl" id="railctl" role="group" aria-label="Sorting algorithm">
+          <button type="button" data-algo="0" aria-pressed="true">bubble</button>
+          <button type="button" data-algo="1" aria-pressed="false">heap</button>
+        </div>
+      </div>
 
       <div class="meta">
         <p>
@@ -319,32 +324,32 @@
     </h2>
     <p class="sub" data-i18n="skills.sub">The languages I actually write, and what I have built with each.</p>
     <div class="langs">
-      <article class="lang">
+      <article class="langcard">
         <header><span class="logo py">Py</span><h3>Python</h3></header>
         <p data-i18n="lang.py.d">Scripts and data analysis: pandas, seaborn, SciPy and scikit-learn.</p>
         <div class="pchips"><button type="button" class="pchip" data-project="stat"><img src="img/stat_corr.png" alt="" loading="lazy"><span>Statistical Analysis</span></button></div>
       </article>
-      <article class="lang">
+      <article class="langcard">
         <header><span class="logo cpp">C++</span><h3>C++</h3></header>
         <p data-i18n="lang.cpp.d">Desktop programs with Qt, and the data structures behind them.</p>
         <div class="pchips"><button type="button" class="pchip" data-project="college"><img src="img/college-grades.png" alt="" loading="lazy"><span>College Management</span></button></div>
       </article>
-      <article class="lang">
+      <article class="langcard">
         <header><span class="logo dart">Dart</span><h3>Dart</h3></header>
         <p data-i18n="lang.dart.d">Flutter apps for Android: screens, state and Firebase.</p>
         <div class="pchips"><button type="button" class="pchip" data-project="floosy"><img src="img/floosy-home.png" alt="" loading="lazy"><span>Floosy</span></button></div>
       </article>
-      <article class="lang">
+      <article class="langcard">
         <header><span class="logo java">Java</span><h3>Java</h3></header>
         <p data-i18n="lang.java.d">Object-oriented backend work with Hibernate and JPA.</p>
         <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/coursera-erd.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
       </article>
-      <article class="lang">
+      <article class="langcard">
         <header><span class="logo js">JS</span><h3>JavaScript</h3></header>
         <p data-i18n="lang.js.d">Interactive pages and the small scripts behind them.</p>
         <div class="pchips"><button type="button" class="pchip" data-project="bakery"><img src="img/bakery-home.png" alt="" loading="lazy"><span>Bakery House</span></button></div>
       </article>
-      <article class="lang">
+      <article class="langcard">
         <header><span class="logo sql">SQL</span><h3>SQL</h3></header>
         <p data-i18n="lang.sql.d">Relational schemas, views, procedures and indexes.</p>
         <div class="pchips"><button type="button" class="pchip" data-project="coursera"><img src="img/db_tables.png" alt="" loading="lazy"><span>Coursera DB</span></button></div>
