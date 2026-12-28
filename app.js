@@ -143,12 +143,64 @@
     var calm = false;
     try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     var N = 44, ALGOS = [
-      ['bubble sort', function (a, sw) {
+      ['bubble', function (a, sw) {
         for (var n = a.length - 1; n > 0; n--) {
           for (var i = 0; i < n; i++) if (a[i] > a[i + 1]) sw(i, i + 1);
         }
       }],
-      ['heap sort', function (a, sw) {
+      ['insertion', function (a, sw) {
+        for (var i = 1; i < a.length; i++) {
+          for (var j = i; j > 0 && a[j - 1] > a[j]; j--) sw(j - 1, j);
+        }
+      }],
+      ['selection', function (a, sw) {
+        for (var i = 0; i < a.length - 1; i++) {
+          var m = i;
+          for (var j = i + 1; j < a.length; j++) if (a[j] < a[m]) m = j;
+          if (m !== i) sw(i, m);
+        }
+      }],
+      ['shell', function (a, sw) {
+        var n = a.length, gaps = [23, 10, 4, 1];
+        for (var g = 0; g < gaps.length; g++) {
+          var gap = gaps[g];
+          for (var i = gap; i < n; i++) {
+            for (var j = i; j >= gap && a[j - gap] > a[j]; j -= gap) sw(j - gap, j);
+          }
+        }
+      }],
+      ['merge', function (a, sw) {
+        function merge(lo, mid, hi) {
+          var i = lo, j = mid;
+          while (i < j && j <= hi) {
+            if (a[i] <= a[j]) { i++; }
+            else { var k = j; while (k > i) { sw(k - 1, k); k--; } i++; j++; }
+          }
+        }
+        function ms(lo, hi) {
+          if (lo >= hi) return;
+          var mid = (lo + hi) >> 1;
+          ms(lo, mid); ms(mid + 1, hi); merge(lo, mid + 1, hi);
+        }
+        ms(0, a.length - 1);
+      }],
+      ['quick', function (a, sw) {
+        function part(lo, hi) {
+          var p = a[hi], i = lo;
+          for (var j = lo; j < hi; j++) if (a[j] < p) { if (i !== j) sw(i, j); i++; }
+          if (i !== hi) sw(i, hi);
+          return i;
+        }
+        function qs(lo, hi) {
+          while (lo < hi) {
+            var p = part(lo, hi);
+            if (p - lo < hi - p) { qs(lo, p - 1); lo = p + 1; }
+            else { qs(p + 1, hi); hi = p - 1; }
+          }
+        }
+        qs(0, a.length - 1);
+      }],
+      ['heap', function (a, sw) {
         function down(i, n) {
           for (;;) {
             var m = i, l = 2 * i + 1, r = l + 1;
@@ -168,6 +220,18 @@
     for (var k = 0; k < N; k++) frag.appendChild(document.createElement('b'));
     box.appendChild(frag);
     bars = [].slice.call(box.children);
+    var btn = null;
+    if (ctl) {
+      if (!ctl.children.length) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Sorting algorithm: press to switch');
+        btn.innerHTML = '<span></span><i aria-hidden="true">&#8250;</i>';
+        ctl.appendChild(btn);
+      } else {
+        btn = ctl.firstElementChild;
+      }
+    }
 
     function paint(hot) {
       for (var i = 0; i < N; i++) {
@@ -191,9 +255,10 @@
     }
     function run() {
       clearInterval(timer); clearTimeout(timer);
-      if (ctl) {
-        var bs = ctl.children;
-        for (var q = 0; q < bs.length; q++) bs[q].setAttribute('aria-pressed', String(q === alg));
+      if (btn) {
+        var lbl = btn.querySelector('span');
+        if (lbl) lbl.textContent = ALGOS[alg][0];
+        btn.setAttribute('aria-label', 'Sorting algorithm: ' + ALGOS[alg][0] + ', press to switch');
       }
       shuffle();
       var a = vals.slice(), log = [];
@@ -206,7 +271,9 @@
         paint(null); next(); return;
       }
       paint(null);
-      var t0 = performance.now(), pace = 24;
+      // keep every algorithm readable: same rough run length whatever its swap count
+      var pace = Math.max(14, Math.min(140, 9000 / Math.max(1, log.length)));
+      var t0 = performance.now();
       timer = setInterval(function () {
         var want = Math.min(log.length, Math.floor((performance.now() - t0) / pace)), last = null;
         while (done < want) {
@@ -220,9 +287,9 @@
     }
     if (ctl) {
       ctl.addEventListener('click', function (e) {
-        var b = e.target && e.target.closest ? e.target.closest('button[data-algo]') : null;
+        var b = e.target && e.target.closest ? e.target.closest('button') : null;
         if (!b) return;
-        alg = parseInt(b.getAttribute('data-algo'), 10) || 0;
+        alg = (alg + 1) % ALGOS.length;
         run();
       });
     }
