@@ -337,34 +337,44 @@
     return (d && d.strings && d.strings[key] != null) ? d.strings[key] : '';
   }
 
-  /* ---------------- age counter ---------------- */
+  /* ---------------- age counter (decimal years, live) ---------------- */
   (function age() {
     var el = $('#age');
     if (!el) return;
-    var birth = new Date('2007-01-06T00:00:00+02:00');
-    function pad(n) { return n < 10 ? '0' + n : String(n); }
-    function parts(now) {
-      var y = now.getFullYear() - birth.getFullYear();
-      var anniv = new Date(birth.getTime());
-      anniv.setFullYear(birth.getFullYear() + y);
-      if (anniv.getTime() > now.getTime()) {
-        y--;
-        anniv = new Date(birth.getTime());
-        anniv.setFullYear(birth.getFullYear() + y);
-      }
-      var rem = now.getTime() - anniv.getTime();
-      var d = Math.floor(rem / 864e5); rem -= d * 864e5;
-      var h = Math.floor(rem / 36e5); rem -= h * 36e5;
-      var m = Math.floor(rem / 6e4); rem -= m * 6e4;
-      return { y: y, d: d, h: h, m: m, s: Math.floor(rem / 1000) };
-    }
+    var birth = new Date('2007-01-06T00:00:00+02:00').getTime();
+    var YEAR = 31557600000; /* 365.25 days */
+    el.setAttribute('dir', 'ltr');
     function tick() {
-      var p = parts(new Date());
-      el.textContent = p.y + ' ' + T('age.y') + ' \u00b7 ' + p.d + ' ' + T('age.d') +
-        ' \u00b7 ' + pad(p.h) + ':' + pad(p.m) + ':' + pad(p.s);
+      el.textContent = ((Date.now() - birth) / YEAR).toFixed(8);
     }
     tick();
-    setInterval(tick, 1000);
+    setInterval(tick, 150);
+  })();
+
+  /* ---------------- reveal on scroll ---------------- */
+  (function reveal() {
+    if (!('IntersectionObserver' in window)) return;
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    } catch (e) {}
+    var sel = '#site .ttl, #site .sub, #site .stats, #site .chips, #site .card, ' +
+      '#site .flow li, #site .edu, #site .lang, #site .cert, #site .about > *, ' +
+      '#site .contact-card';
+    var els = [].slice.call(document.querySelectorAll(sel));
+    if (!els.length) return;
+    els.forEach(function (el) { el.classList.add('rv'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+    /* fail-safe: if nothing revealed, drop the animation so nothing stays hidden */
+    setTimeout(function () {
+      if (!document.querySelector('#site .rv.in')) {
+        els.forEach(function (el) { el.classList.remove('rv'); });
+      }
+    }, 1500);
   })();
 
   /* ---------------- project detail view ---------------- */
@@ -559,11 +569,18 @@
   applyStrings(lang);
 
   var introEl = $('#intro');
-  var wait = reduce ? 0 : 950;
-  setTimeout(typeName, wait);
+  var firstRun = true;
+  try { firstRun = !sessionStorage.getItem('ya-boot'); sessionStorage.setItem('ya-boot', '1'); } catch (e) {}
+  var hold = reduce ? 0 : (firstRun ? 840 : 240);
+  var fade = reduce ? 0 : 420;
+  setTimeout(function () {
+    document.body.classList.remove('booting');
+    if (introEl) introEl.classList.add('out');
+  }, hold);
+  setTimeout(typeName, hold + Math.round(fade * 0.55));
   if (introEl) setTimeout(function () {
     if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
-  }, wait + 950);
+  }, hold + fade + 80);
 
   /* ---------------- github activity ---------------- */
   function ghDraw() {

@@ -14,17 +14,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="booting">
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <div id="intro" aria-hidden="true">
-  <div class="mark"><span class="mono">YA</span><i class="ring"></i></div>
+  <div class="mark"><img class="bootlogo" src="img/ya-logo.png" alt="" width="460" height="460"></div>
 </div>
 
 <main id="site">
 
   <header class="top">
-    <div class="ava" aria-hidden="true"><span class="mono">YA</span></div>
+    <div class="ava" aria-hidden="true"><img src="img/ya-logo.png" alt="" width="460" height="460"></div>
 
     <div class="hi">
       <div class="row">
@@ -48,7 +48,7 @@
         </p>
         <p class="open"><i></i><span data-i18n="hi.open">open to internships</span></p>
         <p class="age">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg>
+          <i class="livedot" aria-hidden="true"></i>
           <b id="age" aria-live="off">--</b>
         </p>
         <a class="say" href="mailto:joeallam2007yy@gmail.com"><span data-i18n="hi.say">Say hi</span>
@@ -404,7 +404,9 @@
         <div><b data-i18n="edu.school">Ain Shams University</b><span data-i18n="edu.field">Software Engineering</span></div>
         <div class="edumeta"><b>3.59</b><span data-i18n="edu.gpa">GPA</span></div>
       </div>
-      <p class="edu2" data-i18n="edu.uel">Also enrolled at the University of East London through the dual-degree programme.</p>
+      <div class="edurow">
+        <div><b data-i18n="edu.uel.school">University of East London</b><span data-i18n="edu.uel.prog">Dual-degree programme</span></div>
+      </div>
     </article>
   </section>
 
