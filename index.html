@@ -18,13 +18,18 @@
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <div id="intro" aria-hidden="true">
-  <div class="mark"><img class="bootlogo" src="img/ya-logo.png" alt="" width="460" height="460"></div>
+  <div class="mark"><img class="bootlogo" src="img/ya-logo.png" alt="" width="460" height="460"><i class="shine" aria-hidden="true"></i></div>
 </div>
 
 <main id="site">
 
+  <a class="brand" id="brand" href="#home" aria-label="Youssef Allam">
+    <img src="img/ya-logo.png" alt="" width="460" height="460"><b>Youssef Allam</b>
+  </a>
+
+  <section id="home" class="hero-page">
   <header class="top">
-    <div class="ava" aria-hidden="true"><img src="img/ya-logo.png" alt="" width="460" height="460"></div>
+    <div class="ava" aria-hidden="true"><img src="img/ya-logo.png" alt="" width="460" height="460"><i class="shine" aria-hidden="true"></i></div>
 
     <div class="hi">
       <div class="row">
@@ -35,7 +40,10 @@
         </div>
       </div>
 
-      <hr>
+      <div class="rail" id="rail">
+        <div class="railbars" id="railbars" aria-hidden="true"></div>
+        <span class="railalgo" id="railalgo" aria-hidden="true">bubble sort</span>
+      </div>
 
       <p class="typed"><span data-i18n="hi.build">I build</span> <b id="typed"></b><b class="caret2" id="typecaret"></b></p>
 
@@ -88,6 +96,7 @@
     <div class="stat"><b data-count="3.59" data-dec="2">3.59</b><span data-i18n="stat.gpa">GPA</span></div>
     <div class="stat"><b data-count="6">6</b><span data-i18n="stat.langs">languages used</span></div>
     <div class="stat"><b data-count="20">20</b><span data-i18n="stat.entities">database entities modelled</span></div>
+  </section>
   </section>
 
   <section id="projects">
@@ -402,7 +411,6 @@
       <header><span class="eicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 12v4.6c0 1.4 2.2 2.4 5 2.4s5-1 5-2.4V12"/></svg></span><h3 data-i18n="edu.title">Education</h3></header>
       <div class="edurow">
         <div><b data-i18n="edu.school">Ain Shams University</b><span data-i18n="edu.field">Software Engineering</span></div>
-        <div class="edumeta"><b>3.59</b><span data-i18n="edu.gpa">GPA</span></div>
       </div>
       <div class="edurow">
         <div><b data-i18n="edu.uel.school">University of East London</b><span data-i18n="edu.uel.prog">Dual-degree programme</span></div>
@@ -428,7 +436,7 @@
   </section>
 
   <footer>
-    <p><span data-i18n="foot.built">Built by hand, with HTML, CSS and JavaScript.</span> <span class="dim">© <span id="year">2026</span> Youssef Allam</span></p>
+    <p><span class="dim">© <span id="year">2026</span> Youssef Allam</span></p>
   </footer>
 
 </main>

@@ -136,6 +136,88 @@
     rule.appendChild(frag);
   })();
 
+  /* ---------------- the sorting rail under the name ---------------- */
+  (function sorter() {
+    var box = $('#railbars'), label = $('#railalgo');
+    if (!box) return;
+    var calm = false;
+    try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var N = 44, ALGOS = [
+      ['bubble sort', function (a, sw) {
+        for (var n = a.length - 1; n > 0; n--) {
+          for (var i = 0; i < n; i++) if (a[i] > a[i + 1]) sw(i, i + 1);
+        }
+      }],
+      ['heap sort', function (a, sw) {
+        function down(i, n) {
+          for (;;) {
+            var m = i, l = 2 * i + 1, r = l + 1;
+            if (l < n && a[l] > a[m]) m = l;
+            if (r < n && a[r] > a[m]) m = r;
+            if (m === i) return;
+            sw(i, m); i = m;
+          }
+        }
+        var i;
+        for (i = (a.length >> 1) - 1; i >= 0; i--) down(i, a.length);
+        for (var n = a.length - 1; n > 0; n--) { sw(0, n); down(0, n); }
+      }]
+    ];
+    var bars = [], vals = [], done = 0, timer = 0, alg = 0;
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < N; k++) frag.appendChild(document.createElement('b'));
+    box.appendChild(frag);
+    bars = [].slice.call(box.children);
+
+    function paint(hot) {
+      for (var i = 0; i < N; i++) {
+        var v = vals[i], el = bars[i], lit = hot && (hot[0] === i || hot[1] === i);
+        el.style.height = (10 + v * 90).toFixed(1) + '%';
+        el.style.opacity = lit ? '1' : (0.3 + v * 0.5).toFixed(2);
+        el.style.background = lit ? '#fff' : 'var(--acc)';
+      }
+    }
+    function shuffle() {
+      vals = [];
+      for (var i = 0; i < N; i++) vals.push(i / (N - 1));
+      for (var j = N - 1; j > 0; j--) {
+        var k2 = Math.floor(Math.random() * (j + 1)), t = vals[j];
+        vals[j] = vals[k2]; vals[k2] = t;
+      }
+    }
+    function next() {
+      alg = (alg + 1) % ALGOS.length;
+      timer = setTimeout(run, 1600);
+    }
+    function run() {
+      clearInterval(timer); clearTimeout(timer);
+      if (label) label.textContent = ALGOS[alg][0];
+      shuffle();
+      var a = vals.slice(), log = [];
+      ALGOS[alg][1](a, function (i, j) {
+        var t = a[i]; a[i] = a[j]; a[j] = t; log.push([i, j]);
+      });
+      done = 0;
+      if (calm) {
+        vals.sort(function (x, y) { return x - y; });
+        paint(null); next(); return;
+      }
+      paint(null);
+      var t0 = performance.now(), pace = 3.4;
+      timer = setInterval(function () {
+        var want = Math.min(log.length, Math.floor((performance.now() - t0) / pace)), last = null;
+        while (done < want) {
+          last = log[done++];
+          var i = last[0], j = last[1], t = vals[i];
+          vals[i] = vals[j]; vals[j] = t;
+        }
+        paint(done < log.length ? last : null);
+        if (done >= log.length) { clearInterval(timer); next(); }
+      }, 40);
+    }
+    run();
+  })();
+
   /* ---------------- counters ---------------- */
   (function counters() {
     var stats = $$('.stat b');
@@ -188,15 +270,28 @@
     var links = $$('.pages a');
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    if (!('IntersectionObserver' in window)) return;
+    var ACC = {
+      home: '#00baff', projects: '#00baff', timeline: '#7c9cff', skills: '#ffd166',
+      certificates: '#9be15d', about: '#ff8fa3', contact: '#c9a3ff'
+    };
+    var brand = $('#brand');
+    function setAccent(id) {
+      var c = ACC[id] || '#00baff';
+      document.documentElement.style.setProperty('--barAccent', c);
+      if (brand) brand.classList.toggle('on', id !== 'home');
+    }
+    if (!('IntersectionObserver' in window)) { setAccent('home'); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         links.forEach(function (a) { a.classList.remove('on'); });
         var a = map[en.target.id];
         if (a) a.classList.add('on');
+        setAccent(en.target.id);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
+    var home = document.getElementById('home');
+    if (home) io.observe(home);
     Object.keys(map).forEach(function (id) {
       var sec = document.getElementById(id);
       if (sec) io.observe(sec);
