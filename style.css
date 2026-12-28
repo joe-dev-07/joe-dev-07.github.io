@@ -264,7 +264,7 @@ h1 em{font-style:normal;color:var(--acc)}
 /* ---------- stats ---------- */
 .stats{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:10px;
   margin:24px 0 6px;
 }
@@ -549,6 +549,7 @@ footer .dim{color:#4a4a4a}
 @media (max-width:620px){
   #site{padding:24px 15px 56px}
   .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:nth-child(3){grid-column:1/-1}
   .grid{grid-template-columns:1fr}
   .card.wide{grid-column:span 1}
   .cols{grid-template-columns:1fr}
