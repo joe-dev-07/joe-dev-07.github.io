@@ -139,9 +139,9 @@ h1 em{font-style:normal;color:var(--acc)}
 .lang:hover{border-color:#3d3d3d;color:#fff}
 .lang[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#000;font-weight:600}
 
-.sortbox{margin:18px 0 11px;max-width:560px}
+.sortbox{margin:0 0 16px}
 .rail{
-  position:relative;height:34px;
+  position:relative;height:30px;
   border-bottom:1px solid color-mix(in oklab,var(--acc) 42%,transparent);
 }
 .railbars{
@@ -556,6 +556,9 @@ footer .dim{color:#4a4a4a}
   .squig{width:64px}
   .rule{height:34px;gap:2px}
   .meta{font-size:13.5px;gap:12px}
+  .rail{height:26px}
+  .sortbox{margin-bottom:12px}
+  .stats{margin-top:14px}
 }
 
 @media (prefers-reduced-motion:reduce){
