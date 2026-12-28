@@ -708,21 +708,6 @@
     });
   })();
 
-  /* ---------------- timeline rail dot ---------------- */
-  (function rail() {
-    var wrap = $('.tl-wrap'), dot = $('#tldot');
-    if (!wrap || !dot) return;
-    function pos() {
-      var r = wrap.getBoundingClientRect();
-      var p = (window.innerHeight * 0.55 - r.top) / r.height;
-      p = Math.max(0, Math.min(1, p));
-      dot.style.transform = 'translateY(' + (p * (r.height - 10)).toFixed(1) + 'px)';
-    }
-    window.addEventListener('scroll', pos, { passive: true });
-    window.addEventListener('resize', pos);
-    pos();
-  })();
-
   /* ---------------- CV button ---------------- */
   (function cv() {
     var b = $('#cv'), n = $('#cvnote');

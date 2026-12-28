@@ -657,34 +657,31 @@ footer .dim{color:#4a4a4a}
 }
 
 /* ---------- timeline rail ---------- */
-.tl-wrap{position:relative;margin-top:22px;padding-inline-start:30px}
+.tl-wrap{position:relative;margin-top:22px;padding-inline-start:30px;--tlx:10px}
 .tl-wrap::before{
-  content:'';position:absolute;inset-block:6px;inset-inline-start:9px;width:2px;border-radius:2px;
+  content:'';position:absolute;inset-block:6px;inset-inline-start:calc(var(--tlx) - 1px);width:2px;border-radius:2px;
   background:linear-gradient(180deg,rgba(0,186,255,.6),rgba(0,186,255,.1));
-}
-.tl-dot{
-  position:absolute;inset-inline-start:5px;top:0;width:10px;height:10px;border-radius:50%;
-  background:var(--acc);
-  box-shadow:0 0 0 4px rgba(0,186,255,.16),0 0 18px rgba(0,186,255,.85);
-  z-index:2;transition:transform .12s linear;
 }
 .flow{margin-top:0;border:0}
 .flow li{display:block;position:relative;padding:0 0 22px;border:0}
 .flow li:last-child{padding-bottom:0}
 .flow li::before{
-  content:'';position:absolute;inset-inline-start:-25px;top:3px;
+  content:'';position:absolute;top:3px;
+  /* 12px total (8 + 2px border each side): centre it on the rail line */
+  inset-inline-start:calc(var(--tlx) - 36px);
   width:8px;height:8px;border-radius:50%;box-sizing:content-box;
   background:#050505;border:2px solid color-mix(in oklab,var(--acc) 62%,transparent);
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.flow li:hover::before,.flow li:focus-within::before{
+  background:var(--acc);border-color:var(--acc);
+  box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 20%,transparent);
+  transform:scale(1.12);
 }
 .flow li.now::before{border-color:var(--ok);box-shadow:0 0 0 4px rgba(155,225,93,.12)}
 .flow .when{
   display:block;padding:0 0 3px;line-height:16px;
   font-family:var(--mono);font-size:11.5px;color:var(--acc);
-}
-.tl-dot{
-  width:12px;height:12px;inset-inline-start:3px;top:1px;
-  background:transparent;border:2px solid var(--acc);
-  box-shadow:0 0 0 4px rgba(0,186,255,.10),0 0 16px rgba(0,186,255,.5);
 }
 
 /* ---------- certificates ---------- */
@@ -1242,7 +1239,7 @@ html[data-theme="light"] .theme .moon{display:block}
 }
 .unilog img{width:100%;height:100%;object-fit:contain;display:block}
 .unilog.asu img{padding:4px}
-.unilog.uel img{padding:9px 6px}
+.unilog.uel img{padding:4px}
 .unilog.rt img,.unilog.ic img{object-fit:cover}
 .edurow b{font-size:14.5px;font-weight:600}
 .edurow span{display:block;font-size:12.5px;color:var(--mut)}
@@ -1357,6 +1354,9 @@ html[data-theme="light"] .pchip{background:#fff;border-color:#dde4ec;color:#2b36
 html[data-theme="light"] .pchip:hover{border-color:color-mix(in oklab,var(--acc) 50%,transparent)}
 html[data-theme="light"] .ccard{background:#fff;border-color:#e3e8ee;box-shadow:0 18px 40px rgba(20,40,60,.14)}
 html[data-theme="light"] .carnav button{background:#fff;border-color:#dde4ec;color:var(--soft)}
+
+html[data-theme="light"] .flow li::before{background:#fff}
+html[data-theme="light"] .flow li:hover::before{background:var(--acc)}
 
 /* ---- light mode: education + training cards ---- */
 html[data-theme="light"] .edu{background:#fff;border-color:var(--line)}
