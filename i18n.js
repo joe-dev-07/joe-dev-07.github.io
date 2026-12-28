@@ -3,7 +3,7 @@ const I18N = {
   en: {
     lang: 'en',
     dir: 'ltr',
-    title: 'Youssef Allam — Software Developer',
+    title: 'Youssef Allam, software engineering student',
     name: 'Youssef Allam',
     typed: ['mobile apps', 'desktop apps', 'web apps', 'databases'],
     strings: {
@@ -207,7 +207,7 @@ const I18N = {
   ar: {
     lang: 'ar',
     dir: 'rtl',
-    title: 'يوسف علام — مطوّر برمجيات',
+    title: 'يوسف علام، طالب هندسة برمجيات',
     name: 'يوسف علام',
     typed: ['تطبيقات موبايل', 'برامج سطح مكتب', 'تطبيقات ويب', 'قواعد بيانات'],
     strings: {
