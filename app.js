@@ -760,7 +760,7 @@
     openPage();
   } else {
     bootImg.addEventListener('animationend', openPage, { once: true });
-    setTimeout(openPage, 1500);
+    setTimeout(openPage, 3200);
   }
 
   /* ---------------- github activity ---------------- */
