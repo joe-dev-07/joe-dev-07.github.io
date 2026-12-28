@@ -1002,9 +1002,9 @@ body.booting #site{opacity:0;transform:translateY(10px)}
 #intro .ring{display:none}
 
 /* ---------- logo: wipe-in, shine, and colour ---------- */
-@keyframes logoSlide{from{opacity:.2;transform:translateX(-17vmin)}to{opacity:1;transform:none}}
-#intro img.bootlogo{animation:logoSlide .72s cubic-bezier(.22,.85,.24,1) both}
-#intro .mark{position:relative;display:grid;place-items:center}
+@keyframes logoGrow{0%{opacity:0;transform:scale(.58)}62%{opacity:1}100%{opacity:1;transform:scale(1)}}
+#intro img.bootlogo{animation:logoGrow .66s cubic-bezier(.16,.9,.24,1) both}
+#intro .mark{position:relative;display:grid;place-items:center;animation:none}
 .ava{position:relative}
 .ava .shine,#intro .shine{
   position:absolute;inset:0;pointer-events:none;

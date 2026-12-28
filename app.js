@@ -742,18 +742,26 @@
   applyStrings(lang);
 
   var introEl = $('#intro');
-  var firstRun = true;
-  try { firstRun = !sessionStorage.getItem('ya-boot'); sessionStorage.setItem('ya-boot', '1'); } catch (e) {}
-  var hold = reduce ? 0 : (firstRun ? 840 : 240);
   var fade = reduce ? 0 : 420;
-  setTimeout(function () {
+  var opened = false;
+  function openPage() {
+    if (opened) return;
+    opened = true;
     document.body.classList.remove('booting');
     if (introEl) introEl.classList.add('out');
-  }, hold);
-  setTimeout(typeName, hold + Math.round(fade * 0.55));
-  if (introEl) setTimeout(function () {
-    if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
-  }, hold + fade + 80);
+    setTimeout(typeName, Math.round(fade * 0.55));
+    if (introEl) setTimeout(function () {
+      if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
+    }, fade + 80);
+  }
+  // the page opens the moment the logo has finished growing in
+  var bootImg = introEl && introEl.querySelector('.bootlogo');
+  if (reduce || !bootImg) {
+    openPage();
+  } else {
+    bootImg.addEventListener('animationend', openPage, { once: true });
+    setTimeout(openPage, 1500);
+  }
 
   /* ---------------- github activity ---------------- */
   function ghDraw() {
