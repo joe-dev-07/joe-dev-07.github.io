@@ -990,8 +990,8 @@ body.booting #site{opacity:0;transform:translateY(10px)}
 #intro .ring{display:none}
 
 /* ---------- logo: wipe-in, shine, and colour ---------- */
-@keyframes logoWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -8% 0 0)}}
-#intro img.bootlogo{animation:logoIn .62s cubic-bezier(.2,.8,.2,1) both,logoWipe .95s cubic-bezier(.32,.85,.2,1) both}
+@keyframes logoSlide{from{opacity:.2;transform:translateX(-17vmin)}to{opacity:1;transform:none}}
+#intro img.bootlogo{animation:logoSlide .72s cubic-bezier(.22,.85,.24,1) both}
 #intro .mark{position:relative;display:grid;place-items:center}
 .ava{position:relative}
 .ava .shine,#intro .shine{
@@ -1003,7 +1003,6 @@ body.booting #site{opacity:0;transform:translateY(10px)}
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   mix-blend-mode:screen;opacity:0;
 }
-#intro .shine{animation:shineSweep 1.5s cubic-bezier(.3,.7,.3,1) .45s 1 both}
 .ava .shine{animation:shineSweep 1.3s cubic-bezier(.3,.7,.3,1) 1.1s 1 both}
 @keyframes shineSweep{
   0%{opacity:0;transform:translateX(-115%)}
@@ -1013,7 +1012,7 @@ body.booting #site{opacity:0;transform:translateY(10px)}
 }
 @media (prefers-reduced-motion: reduce){
   #intro img.bootlogo{animation:none}
-  #intro .shine,.ava .shine{animation:none;opacity:0}
+  .ava .shine{animation:none;opacity:0}
 }
 
 /* ---------- each section is its own page ---------- */
